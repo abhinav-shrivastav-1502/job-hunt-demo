@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice page (demo)</title>
+<style>
+body{margin:0;background:#F1F4F3;color:#17211E;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px 48px}
+.banner{background:#F5BC4B;color:#3D2700;padding:10px 14px;border-radius:8px;font-weight:600}
+.card{background:#fff;border:1px solid #DCE3E0;border-radius:12px;padding:24px;margin-top:20px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 24px;border:0;border-radius:10px;background:#0F5C4D;color:#fff;cursor:pointer}
+pre{white-space:pre-wrap;font:inherit;margin:0}
+.small{font-size:15px;color:#45524D}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="banner">Practice page with sample data. It stands in for a company's job page and sends nothing anywhere.</p>
+<div id="page"></div>
+<p class="small"><a href="index.html">Back to the demo</a></p>
+</div>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function show() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const D = window.DEMO_DATA;
+  const job = D.jobs.find((j) => j.id === id);
+  const post = D.posts.find((p) => p.id === id);
+  const el = document.getElementById('page');
+  if (post) {
+    el.innerHTML = `<div class="card"><h1>${esc(post.role)}, ${esc(post.company)}</h1><p class="small">${esc(post.company_does)}</p><pre>${esc(post.text)}</pre></div>`;
+    return;
+  }
+  if (!job) { el.innerHTML = '<div class="card"><h1>Page not found</h1><p>This practice page does not exist.</p></div>'; return; }
+  const pr = job.practice || {};
+  if (pr.closed) {
+    el.innerHTML = `<div class="card"><h1>This job is no longer available</h1><p>${esc(job.role)} at ${esc(job.company)} has closed and is no longer accepting applications.</p></div>`;
+    return;
+  }
+  if (pr.login && !DemoEngine.signedIn(id)) {
+    el.innerHTML = `<div class="card"><h1>Sign in to apply: ${esc(job.role)}, ${esc(job.company)}</h1>
+      <p>You need an account to apply for this job.</p><p class="small">Practice sign-in: there is no password. It only tests the "Action required" step.</p>
+      <button id="signin">Sign in (practice)</button></div>`;
+    document.getElementById('signin').onclick = () => { DemoEngine.signIn(id); show(); };
+    return;
+  }
+  el.innerHTML = `<div class="card"><h1>${esc(job.role)}, ${esc(job.company)}</h1><p class="small">${esc(job.company_does)} · ${esc(job.place)}</p>
+    ${pr.login ? '<p><b>You are signed in (practice).</b> Go back to the demo and click "I\'ve done this, continue".</p>' : ''}
+    <p>In the real tool, this is the company's application form, filled in from approved answers after an Apply click. In this demo, nothing is filled in or sent.</p></div>`;
+}
+window.addEventListener('hashchange', show);
+show();
+</script>
+</body>
+</html>

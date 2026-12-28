@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job hunt demo</title>
+<meta name="description" content="A demo of a private job-hunt dashboard, with made-up jobs and people.">
+<style>
+body{margin:0;background:#F1F4F3;color:#17211E;font-family:'Hanken Grotesk','Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.5}
+a{color:#0F5C4D}a:hover{color:#0A4338}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
+button:not(:disabled):hover{filter:brightness(.95)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #6FA8F0;outline-offset:2px}
+@keyframes turn{to{transform:rotate(360deg)}}
+.spin{animation:turn 1.6s linear infinite;transform-origin:50% 50%}
+@media (prefers-reduced-motion: reduce){.spin{animation:none}}
+header{background:#fff;border-bottom:1px solid #DCE3E0}
+.bar{max-width:1320px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px}
+.brand{font-weight:700;font-size:17px;padding:12px 0}
+nav{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 380px}
+.tab{min-height:60px;padding:0 14px;border:0;background:transparent;color:#45524D;font-weight:500;border-bottom:3px solid transparent}
+.tab[aria-current=page]{color:#17211E;font-weight:700;border-bottom-color:#0F5C4D}
+.tab .n{margin-left:7px;font-size:14px;font-weight:500;color:#5B6964}
+.tab.soon{color:#8A9792;cursor:default}
+.mode{display:flex;align-items:center;gap:8px;color:#45524D;font-size:15px}
+.mode button{min-height:36px;padding:0 12px;border:1.5px solid #A9B6B1;border-radius:8px;background:#fff;font-weight:600}
+.mode button[aria-pressed=true]{background:#17211E;color:#fff;border-color:#17211E}
+.demo{background:#F5BC4B;color:#3D2700;text-align:center;padding:6px 16px;font-weight:600;font-size:14px}
+.pill{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:#F5BC4B;color:#3D2700;font-size:13px;font-weight:700;white-space:nowrap}
+.samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+main{max-width:1320px;margin:0 auto;padding:24px 32px 40px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px 40px}
+.col{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px}
+aside{flex:1 1 360px;min-width:0}
+.card{background:#fff;border:1px solid #DCE3E0;border-radius:12px;padding:32px 36px;display:flex;flex-direction:column;gap:24px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;min-height:44px}
+.strip{display:flex;align-items:center;gap:4px;flex:0 1 280px}
+.strip span{flex:1 1 0;border-radius:2px;box-sizing:border-box;height:8px;background:#CBD5D1}
+.strip .cur{height:20px;background:#17211E}.strip .a{background:#0F5C4D}.strip .s{background:transparent;border:1.5px solid #7F8E88}
+.status{margin-left:auto;display:flex;align-items:center;gap:4px;color:#45524D;font-size:15px}
+.link{min-height:44px;padding:0 10px;border:0;background:transparent;color:#0F5C4D;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.score{font-size:60px;line-height:.9;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
+h1.role{margin:0;font-size:36px;line-height:1.12;font-weight:700;letter-spacing:-.02em}
+.meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 24px;color:#45524D}
+.two{display:flex;flex-wrap:wrap;gap:20px 40px;border-top:1px solid #DCE3E0;padding-top:22px}
+.two section{flex:1 1 260px;min-width:0}
+h2{margin:0 0 8px;font-size:16px;font-weight:700}
+ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.list li{display:flex;gap:10px}
+ul.list li svg{flex:none;margin-top:5px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.primary{flex:2 1 220px;min-height:60px;border:0;border-radius:10px;background:#0F5C4D;color:#fff;font-size:19px;font-weight:700}
+.secondary{flex:1 1 140px;min-height:60px;border:1.5px solid #A9B6B1;border-radius:10px;background:#fff;color:#17211E;font-size:19px;font-weight:600}
+.note{margin:10px 0 0;font-size:14px;color:#5B6964}
+.empty h1{margin:0;font-size:40px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.railhead{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.railhead h2{margin:0;font-size:18px}
+.rail{list-style:none;margin:16px 0 0;padding:0}
+.rail li{border-top:1px solid #CFD8D4;padding:14px 0 15px}
+.row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.badge{flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:6px;font-size:14px;font-weight:600;white-space:nowrap}
+.small{font-size:15px;color:#45524D}
+.rowbtn{margin-top:10px;min-height:44px;padding:0 18px;border:1.5px solid #A9B6B1;border-radius:8px;background:#fff;color:#17211E;font-weight:600}
+.rowbtn.dark{border:0;background:#17211E;color:#fff}
+label.q{display:block;font-weight:700;font-size:18px;line-height:1.35}
+textarea{display:block;width:100%;padding:12px 14px;line-height:1.5;resize:vertical;box-sizing:border-box;border:1.5px solid #7F8E88;border-radius:8px;background:#fff;color:#17211E;font:inherit}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px 32px}
+dt{font-size:14px;color:#5B6964}dd{margin:0;overflow-wrap:anywhere}
+.err{color:#9B2318}
+.cobtn{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:#17211E}
+.cobtn[aria-current=true]{background:#fff;box-shadow:inset 3px 0 0 #0F5C4D}
+.rail li:has(.cobtn){padding:6px 0}
+table.t{width:100%;border-collapse:separate;border-spacing:0}
+.t th{text-align:left;font-size:14px;color:#5B6964;font-weight:600;padding:14px 16px;border-bottom:1px solid #DCE3E0}
+.t td{padding:14px 16px;border-bottom:1px solid #DCE3E0;vertical-align:top}
+.t tbody tr:last-child > *{border-bottom:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){.bar,main{padding-left:16px;padding-right:16px}.card{padding:22px 18px}h1.role{font-size:26px}.score{font-size:44px}.tab{min-height:48px;padding:0 10px}nav{flex-basis:100%}.primary,.secondary{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<div class="brand">Job hunt <span class="pill">Demo with sample data</span></div>
+<nav aria-label="Screens" id="nav"></nav>
+<div class="small" id="date"></div>
+</div>
+</header>
+<div class="demo">Made-up jobs and people. Nothing is applied, sent or looked up, and your clicks stay in this browser. <button class="link" id="reset" style="min-height:32px">Start over</button></div>
+<div id="app"></div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script>
+const LOOK = {
+  turn: { label: 'Action required', bg: '#F5BC4B', fg: '#3D2700', icon: 'M2 7h9.5M8 3.2L11.8 7 8 10.8' },
+  fail: { label: 'Failed', bg: '#FBE3DF', fg: '#9B2318', icon: 'M3 3l8 8M11 3l-8 8' },
+  work: { label: 'Working', bg: '#DFE9F7', fg: '#1F4E8C', icon: 'M7 1.4a5.6 5.6 0 1 1-5.3 3.8', spin: true },
+  wait: { label: 'Waiting', bg: '#E1E7E4', fg: '#45524D', icon: 'M7 1.4a5.6 5.6 0 1 0 .01 0M7 4v3.2l2 1.2' },
+  done: { label: 'Applied', bg: '#D6EAE3', fg: '#0B4C3F', icon: 'M2.5 7.5l3 3 6-6.8' },
+  skip: { label: 'Skipped', bg: '#E1E7E4', fg: '#45524D', icon: 'M3 7h8' }
+};
+const STATUS = {
+  queued: ['wait', 'Waiting for the previous application to finish.'],
+  working: ['work', 'Filling in the practice form now.'],
+  needs_answers: ['turn', 'The form asks something new. Check the answer.'],
+  needs_you: ['turn', 'Needs you: sign in or pass a check on the application page.'],
+  applied: ['done', 'Confirmation page seen.'],
+  failed: ['fail', 'Stopped before submitting. Nothing was sent.'],
+  failed_unsure: ['fail', 'Not sure it went through. Check your email or the company site before trying again.'],
+  closed: ['fail', 'The job has closed.'],
+  skipped: ['skip', '']
+};
+const mode = 'demo';   // the public demo has sample data only
+const SCREENS = ['today', 'action', 'add', 'linkedin', 'email', 'tracker'];
+const h0 = location.hash.slice(1) === 'answers' ? 'action' : location.hash.slice(1);
+let screen = SCREENS.includes(h0) ? h0 : 'today';
+let S = null, lastSkip = null, msg = '', busyIds = new Set(), drafts = {}, focusId = null, addText = '', archive = { linkedin: false, email: false };
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = (d, spin) => `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${spin ? ' class="spin"' : ''}><path d="${d}"/></svg>`;
+const badge = (k) => { const l = LOOK[k]; return `<span class="badge" style="background:${l.bg};color:${l.fg}">${icon(l.icon, l.spin)}${l.label}</span>`; };
+
+// No server: every click goes to the in-browser engine (engine.js), which only changes sample data in this browser.
+async function api(path, body) {
+  const [code, j] = DemoEngine.act(path.replace('/api/', ''), body);
+  if (code >= 400) throw new Error(j.error || 'Something went wrong');
+  return j;
+}
+let lastRaw = '';
+async function load(force = true) {
+  try {
+    const raw = JSON.stringify(DemoEngine.state());
+    if (!force && raw === lastRaw) return;   // nothing changed: don't redraw (keeps focus and clicks steady)
+    lastRaw = raw;
+    S = JSON.parse(raw);
+    if (S.error) throw new Error(S.error);
+    if (msg.startsWith('Can\'t reach')) msg = '';
+  } catch (e) { msg = 'Something went wrong. Try Start over.'; }
+  render();
+}
+
+async function doApply(id) {
+  if (busyIds.has(id)) return;           // ignores a double-click; the server also refuses a second apply
+  busyIds.add(id); render();
+  try { await api('/api/apply', { id }); msg = ''; lastSkip = null; }
+  catch (e) { msg = e.message; }
+  busyIds.delete(id); await load();
+}
+async function doSkip(id, company) {
+  if (busyIds.has(id)) return;
+  busyIds.add(id);
+  try { await api('/api/skip', { id }); lastSkip = { id, company }; msg = ''; }
+  catch (e) { msg = e.message; }
+  busyIds.delete(id); await load();
+}
+async function doUndo() {
+  if (!lastSkip) return;
+  try { await api('/api/undo_skip', { id: lastSkip.id }); lastSkip = null; msg = ''; } catch (e) { msg = e.message; }
+  await load();
+}
+async function doRetry(id) {
+  if (busyIds.has(id)) return; busyIds.add(id);
+  try { await api('/api/retry', { id }); msg = ''; } catch (e) { msg = e.message; }
+  busyIds.delete(id); await load();
+}
+async function doApprove(app) {
+  if (busyIds.has(app.id)) return;
+  const answers = {};
+  app.questions.forEach((q, i) => { answers[q.q] = (drafts[app.id + ':' + i] ?? q.draft ?? '').trim(); });
+  if (Object.values(answers).some((a) => !a)) { msg = 'Every new question needs an answer before you approve.'; render(); return; }
+  busyIds.add(app.id);
+  try { await api('/api/approve', { id: app.id, answers }); msg = ''; } catch (e) { msg = e.message; }
+  busyIds.delete(app.id); await load();
+}
+
+function navHtml() {
+  const turn = S ? S.apps.filter((a) => a.status === 'needs_answers' || a.status === 'needs_you').length : 0;
+  const checking = S ? (S.added || []).filter((a) => a.status === 'checking').length : 0;
+  const tabs = [['today', 'Today', S ? S.today.length : ''], ['action', 'Action required', turn], ['add', 'Add a job', checking ? '…' : '']];
+  if (S) {
+    const cos = S.companies || [];
+    const notesLeft = cos.reduce((n, c) => n + c.people.filter((p) => p.note && !p.note_sent && !p.note_archived).length, 0);   // unsent only
+    const mailsLeft = cos.reduce((n, c) => n + c.people.filter(toSend).length, 0);
+    const due = (S.tracker || []).filter((t) => t.followup_due && t.followup_due <= todayIso()).length;
+    tabs.push(['linkedin', 'LinkedIn', notesLeft], ['email', 'Email', mailsLeft], ['tracker', 'Tracker', due || '']);
+  }
+  return tabs.map(([k, n, c]) => `<button class="tab" data-go="${k}" ${screen === k ? 'aria-current="page"' : ''}>${n}<span class="n">${c}</span></button>`).join('');
+}
+const todayIso = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const nice = (iso) => iso ? new Date(iso + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+
+// ---------- LinkedIn / Email shared ----------
+let selCo = null, edits = {}, picks = {};
+function companies() { return (S.companies || []).slice().sort((a, b) => (b.applied || '').localeCompare(a.applied || '')); }
+function currentCo() {
+  const cos = companies();
+  if (!cos.find((c) => c.key === selCo)) selCo = cos[0] ? cos[0].key : null;
+  return cos.find((c) => c.key === selCo);
+}
+function toSend(p) { return p.email && !p.email_archived && ['draft', 'held', 'failed'].includes(p.send.status); }
+function mailDone(p) { return ['sent', 'bounced'].includes(p.send.status); }
+function unsentOf(c, kind) { return kind === 'linkedin' ? c.people.filter((p) => !p.note_sent && !p.note_archived) : c.people.filter((p) => p.email && !mailDone(p) && !p.email_archived); }
+function sentOf(c, kind) { return kind === 'linkedin' ? c.people.filter((p) => p.note_sent || p.note_archived) : c.people.filter((p) => p.email && (mailDone(p) || p.email_archived)); }
+function archivedTag(d) { return `<span class="badge" style="background:#E4E9E7;color:#17211E;height:28px">Archived, not sent · ${nice(d)}</span>`; }
+function coList(kind) {
+  const cos = companies();
+  return `<aside aria-label="Companies" style="flex:1 1 280px;max-width:360px"><div class="railhead"><h2>Companies</h2></div><ul class="rail">${cos.map((c) => {
+    const left = kind === 'email' ? c.people.filter(toSend).length : unsentOf(c, kind).length;
+    const n = archive[kind] ? `${sentOf(c, kind).length} in the archive` : (left ? `${left} to send` : 'Nothing left to send');
+    return `<li><button class="cobtn" data-co="${c.key}" ${c.key === selCo ? 'aria-current="true"' : ''}><span style="font-weight:600">${esc(c.company)}</span><span class="small">${esc(c.role)}</span><span class="small">${c.people_status === 'ready' ? n : peopleWord(c)}</span></button></li>`;
+  }).join('') || '<li class="small">No applied jobs yet. People appear here after a job is applied.</li>'}</ul></aside>`;
+}
+function peopleWord(c) {
+  return { ask: 'Find people?', finding: 'Finding people…', candidates: 'Waiting for your OK', looking_up: 'Looking up…', failed: 'Needs a look', none: 'Not started' }[c.people_status] || '';
+}
+function peoplePanel(c) {
+  if (c.people_status === 'ask') return `<section class="card" style="gap:12px"><h1 style="margin:0;font-size:28px">Find people at ${esc(c.company)}?</h1>
+    <p style="margin:0;color:#45524D">You applied on ${nice(c.applied)}. One search fills both LinkedIn and Email. ${mode === 'demo' ? 'Demo: made-up people.' : 'The search is free; you choose who to look up before any Apollo credit is spent.'}</p>
+    <div><button class="primary" style="flex:none;padding:0 28px" data-findpeople="${c.key}" ${busyIds.has('find:' + c.key) ? 'disabled' : ''}>Find people (free search)</button></div></section>`;
+  if (c.people_status === 'finding') return `<section class="card" style="gap:8px"><h2 style="font-size:20px">${icon(LOOK.work.icon, true)} Finding people at ${esc(c.company)}</h2><p style="margin:0;color:#45524D">${mode === 'demo' ? 'Demo: made-up people.' : 'Free Apollo search. No credits are spent in this step.'}</p></section>`;
+  if (c.people_status === 'looking_up') return `<section class="card" style="gap:8px"><h2 style="font-size:20px">${icon(LOOK.work.icon, true)} Looking up people and writing notes</h2><p style="margin:0;color:#45524D">${esc(c.people_note)}</p></section>`;
+  if (c.people_status === 'failed') return `<section class="card" style="gap:12px"><h2 style="font-size:20px">The people step stopped</h2><p style="margin:0" class="err">${esc(c.people_note)}</p><div><button class="rowbtn" data-findagain="${c.key}">Search again (free)</button></div></section>`;
+  if (c.people_status === 'candidates') {
+    const sel = c.candidates.filter((x) => picks[c.key + ':' + x.id] ?? x.pick);
+    return `<section class="card" style="gap:16px"><div><h1 style="margin:0;font-size:28px">${c.candidates.length} people found at ${esc(c.company)}</h1>
+      <p style="margin:6px 0 0;color:#45524D">${mode === 'demo' ? 'Demo: made-up people, no credits.' : 'Found with a free Apollo search.'} Untick anyone you don't want. ${esc(c.people_note)}</p></div>
+      <ul class="list" style="gap:12px">${c.candidates.map((x) => { const k = c.key + ':' + x.id; const on = picks[k] ?? x.pick; return `<li><label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-pick="${k}" ${on ? 'checked' : ''} style="width:20px;height:20px;margin-top:3px"><span><b>${esc(x.first)} ${esc(x.last_initial)}</b>, ${esc(x.title)}<br><span class="small">${esc(x.why)}${x.has_email ? '' : ' · Apollo shows no email'}</span></span></label></li>`; }).join('')}</ul>
+      <div><button class="primary" style="flex:none;padding:0 28px" data-lookup="${c.key}" ${sel.length ? '' : 'disabled'}>Look up ${sel.length} ${sel.length === 1 ? 'person' : 'people'} (up to ${sel.length} credit${sel.length === 1 ? '' : 's'})</button>
+      <p class="note">${mode === 'demo' ? 'Demo: no credits are spent.' : 'This is the only step that spends Apollo credits: 1 per person matched, none if Apollo has no match. It gets full names, LinkedIn links and emails, then drafts a note and an email for each person.'}</p></div></section>`;
+  }
+  return '';
+}
+
+function archBtn(kind, c) {
+  const n = c ? sentOf(c, kind).length + (kind === 'email' ? (c.extra_sent || []).length : 0) : 0;
+  return `<button class="rowbtn" style="margin:0 0 0 auto" data-arch="${kind}" aria-pressed="${archive[kind]}">${archive[kind] ? 'Back to unsent' : 'Archive (' + n + ')'}</button>`;
+}
+function linkedinHtml() {
+  const c = currentCo();
+  let main = '';
+  if (!c) main = `<p class="card" style="margin:0;color:#45524D;font-size:18px">No applied jobs yet. After a job is applied, people to contact show up here.</p>`;
+  else if (c.people_status !== 'ready') main = peoplePanel(c);
+  else { const list = archive.linkedin ? sentOf(c, 'linkedin') : unsentOf(c, 'linkedin');
+    main = `<div class="top"><h1 style="margin:0;font-size:28px">${esc(c.company)}${archive.linkedin ? ': archive' : ''}</h1><span class="small">${esc(c.role)}</span>${archBtn('linkedin', c)}<div class="status" role="status">${msg ? `<span class="err">${esc(msg)}</span>` : ''}</div></div>
+    <p class="small" style="margin:0">${archive.linkedin ? 'Notes you marked as sent or archived without sending. Undo or Unarchive moves one back.' : 'You send these yourself on LinkedIn. Copy the note, open the profile, connect with a note, then mark it sent here. Sent ones move to the Archive. Archive moves a note there without sending it.'}</p>
+    ${list.length ? '' : `<p class="card" style="margin:0;color:#45524D">${archive.linkedin ? 'Nothing in the archive yet.' : 'No unsent notes for ' + esc(c.company) + '. Sent and archived ones are in the Archive.'}</p>`}
+    ${list.map((p) => `<article class="card" style="gap:14px;padding:24px 28px">
+      <div class="row"><div><div style="font-weight:700;font-size:18px">${esc(p.name)}</div><div class="small">${esc(p.title)}</div><div class="small" style="margin-top:2px">${esc(p.why)}</div></div>
+      ${p.note_sent ? badge('done').replace('Applied', 'Sent ' + nice(p.note_sent)) : (p.note_archived ? archivedTag(p.note_archived) : '')}</div>
+      <span class="small">Sample person: the real tool links to their LinkedIn profile here.</span>
+      ${(() => { const k = 'n:' + c.key + ':' + p.pid; const v = edits[k] ?? p.note; const over = v.length > 200; const noLink = !v.includes(S.portfolio.replace(/\/$/, ''));
+        return `<div><label class="small" for="${k}">Connection note</label><textarea id="${k}" data-note="${c.key}:${p.pid}" rows="3" style="margin-top:4px">${esc(v)}</textarea>
+        <div class="small" style="margin-top:6px;${over || noLink ? 'color:#9B2318;font-weight:600' : ''}" data-count="${k}">${v.length} of 200 characters${over ? ': too long for LinkedIn, shorten it' : ''}${noLink ? ' · Portfolio link missing' : ''}</div>
+        ${p.note_proof ? `<div class="small">From your CV: ${esc(p.note_proof)}</div>` : ''}</div>`; })()}
+      <div class="btns"><button class="rowbtn" style="margin:0" data-copy="${c.key}:${p.pid}">Copy note</button>
+      ${p.note_sent ? `<button class="link" data-unsent="${c.key}:${p.pid}">Undo sent</button>` : p.note_archived ? `<button class="rowbtn" style="margin:0" data-unarchive="note:${c.key}:${p.pid}">Unarchive</button>` : `<button class="rowbtn dark" style="margin:0" data-sent="${c.key}:${p.pid}">Mark as sent</button><button class="link" data-archive="note:${c.key}:${p.pid}">Archive without sending</button>`}</div>
+    </article>`).join('')}`; }
+  return `<main>${coList('linkedin')}<div class="col">${main}</div></main>`;
+}
+
+const SEND = {
+  none: null, draft: null, held: ['wait', 'On hold'], queued: ['wait', 'Waiting'], sending: ['work', 'Sending'],
+  sent: ['done', 'Sent'], bounced: ['fail', 'Bounced'], failed: ['fail', 'Not sent'], failed_unsure: ['fail', 'Check Sent folder']
+};
+function sendBadge(st) { const s = SEND[st]; return s ? badge(s[0]).replace(/(Waiting|Working|Applied|Failed|Your turn)<\/span>$/, s[1] + '</span>') : ''; }
+function emailHtml() {
+  const c = currentCo();
+  let main = '';
+  if (!c) main = `<p class="card" style="margin:0;color:#45524D;font-size:18px">No applied jobs yet.</p>`;
+  else if (c.people_status !== 'ready') main = peoplePanel(c);
+  else {
+    const withMail = archive.email ? sentOf(c, 'email') : unsentOf(c, 'email'), without = archive.email ? [] : c.people.filter((p) => !p.email);
+    main = `<div class="top"><h1 style="margin:0;font-size:28px">${esc(c.company)}${archive.email ? ': archive' : ''}</h1><span class="small">${esc(c.role)}</span>${archBtn('email', c)}<div class="status" role="status">${msg ? `<span class="err">${esc(msg)}</span>` : ''}</div></div>
+    ${withMail.length ? '' : `<p class="card" style="margin:0;color:#45524D">${archive.email ? 'Nothing in the archive yet.' : 'No unsent emails for ' + esc(c.company) + '. Sent and archived ones are in the Archive.'}</p>`}
+    ${c.paused_after_bounce ? `<section class="card" style="gap:10px;border-color:#E8A79C;background:#FFF6F4"><h2 style="font-size:18px;margin:0">Sending is paused: an email bounced</h2><p style="margin:0">The other emails for ${esc(c.company)} won't send until you've looked at the bounce.</p><div><button class="rowbtn" data-allow="${c.key}">I've checked it, allow sending again</button></div></section>` : ''}
+    ${(archive.email ? (c.extra_sent || []) : []).map((x) => `<p class="small" style="margin:0">${x.status === 'bounced' ? '✕' : '✓'} ${esc(x.to)}: ${esc(x.status)} ${nice(x.at)}. ${esc(x.note || '')}</p>`).join('')}
+    ${withMail.map((p) => { const k = c.key + ':' + p.pid; const ed = edits[k] || p.draft; const editable = !p.email_archived && ['draft', 'held', 'failed'].includes(p.send.status); const canArch = !p.email_archived && ['draft', 'held', 'failed', 'failed_unsure'].includes(p.send.status); return `<article class="card" style="gap:14px;padding:24px 28px">
+      <div class="row"><div><div style="font-weight:700;font-size:18px">${esc(p.name)}</div><div class="small">${esc(p.title)}</div></div>${p.email_archived && !mailDone(p) ? archivedTag(p.email_archived) : sendBadge(p.send.status)}</div>
+      <div><span class="small">To</span> <b style="overflow-wrap:anywhere">${esc(p.email)}</b>
+      ${p.email_flag === 'verified' ? `<span class="badge" style="background:#D6EAE3;color:#0B4C3F;height:24px;margin-left:8px">Verified</span>` : `<span class="badge" style="background:#F5BC4B;color:#3D2700;height:24px;margin-left:8px">${icon('M7 3.5v4M7 10.2v.1')}Unverified</span><div class="small" style="margin-top:4px">${esc(p.email_reason)}</div>`}</div>
+      <label class="small" for="s-${k}">Subject</label><input id="s-${k}" data-edit="${k}" data-f="subject" value="${esc(ed.subject)}" ${editable ? '' : 'readonly'} style="height:44px;padding:0 12px;border:1.5px solid #7F8E88;border-radius:8px;font:inherit;margin-top:-8px">
+      <label class="small" for="b-${k}">Message</label><textarea id="b-${k}" data-edit="${k}" data-f="body" rows="11" ${editable ? '' : 'readonly'} style="margin-top:-8px">${esc(ed.body)}</textarea>
+      <div class="small">Attached: your CV · The Gmail signature adds name, phone, LinkedIn and portfolio${p.email_proof ? ' · From your CV: ' + esc(p.email_proof) : ''}</div>
+      ${p.send.note ? `<div class="small" style="${['bounced', 'failed', 'failed_unsure'].includes(p.send.status) ? 'color:#9B2318' : ''}">${esc(p.send.note)}</div>` : ''}
+      ${editable ? `<div class="btns"><button class="primary" style="flex:none;padding:0 32px;min-height:52px" data-send="${k}" ${c.paused_after_bounce || busyIds.has(k) ? 'disabled' : ''}>Send to ${esc(p.name.split(' ')[0])}</button></div>
+      <p class="note" style="margin:0">In the real tool, Send goes out once from Gmail with the CV attached, then checks for a bounce before the next email goes. In this demo nothing leaves your browser. Edits save when you click away.</p>` : ''}
+      ${canArch ? `<div><button class="link" data-archive="email:${k}">Archive without sending</button></div>` : ''}
+      ${p.email_archived && !mailDone(p) ? `<div class="btns"><button class="rowbtn" style="margin:0" data-unarchive="email:${k}">Unarchive</button><span class="small">Not sent. Unarchive to edit or send it.</span></div>` : ''}
+    </article>`; }).join('')}
+    ${without.length ? `<section class="card" style="gap:6px;padding:20px 28px"><h2 style="margin:0">No email address (LinkedIn note only)</h2><p class="small" style="margin:0">${without.map((p) => esc(p.name)).join(', ')}</p></section>` : ''}`;
+  }
+  return `<main>${coList('email')}<div class="col">${main}</div></main>`;
+}
+
+function trackerHtml() {
+  const rows = S.tracker || [];
+  const t = todayIso();
+  return `<main><div class="col" style="flex-basis:100%">
+    <div class="top"><h1 style="margin:0;font-size:28px">Every job</h1><div class="status" role="status">${msg ? `<span class="err">${esc(msg)}</span>` : ''}</div></div>
+    <div class="card" style="padding:0;overflow-x:auto"><table class="t"><thead><tr><th>Job</th><th>Application</th><th>LinkedIn</th><th>Email</th><th>Next follow-up</th><th><span class="sr">Actions</span></th></tr></thead><tbody>
+    ${rows.map((r) => `<tr><td><div style="font-weight:600">${esc(r.company)}</div><div class="small">${esc(r.role)}</div></td>
+      <td>${esc(r.application)}</td><td>${esc(r.linkedin)}</td><td>${esc(r.email)}</td>
+      <td>${r.followup_due ? `<span style="${r.followup_due <= t ? 'color:#9B2318;font-weight:700' : ''}">${nice(r.followup_due)}${r.followup_due <= t ? ' (due)' : ''}</span>` : (r.followup_done_on ? 'Done ' + nice(r.followup_done_on) : '–')}</td>
+      <td style="white-space:nowrap">${r.followup_due ? `<button class="rowbtn" style="margin:0" data-fdone="${r.key}">Mark done</button>` : ''}${r.can_find ? `<button class="rowbtn" style="margin:0" data-findpeople="${r.key}">Find people (free)</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="small">No applications yet.</td></tr>'}
+    </tbody></table></div>
+    <p class="small" style="margin:0">Follow-up is 7 days after you applied or after the last email you sent. Mark done once you've followed up.</p></div></main>`;
+}
+
+function railHtml() {
+  const apps = S.apps.filter((a) => a.status !== 'skipped');
+  const items = apps.map((a) => {
+    const [k, text] = STATUS[a.status] || ['wait', a.status];
+    const detail = a.note && a.status !== 'queued' && a.status !== 'working' ? a.note : text;
+    let extra = '';
+    if (a.status === 'failed') extra = `<button class="rowbtn" data-retry="${a.id}" ${busyIds.has(a.id) ? 'disabled' : ''}>Try again</button>`;
+    if (a.status === 'needs_answers') extra = `<button class="rowbtn dark" data-go="action" data-focus="${a.id}">Answer it</button>`;
+    if (a.status === 'needs_you') extra = `<button class="rowbtn dark" data-go="action" data-focus="${a.id}">Open the step</button>`;
+    return `<li><div class="row"><div style="min-width:0"><div style="font-weight:600">${esc(a.company)}</div><div class="small">${esc(a.role)}</div></div>${badge(k)}</div>
+      <div class="small" style="margin-top:6px;${k === 'fail' ? 'color:#9B2318' : ''}">${esc(detail)}</div>${extra}</li>`;
+  }).join('');
+  return `<aside aria-label="Applications"><div class="railhead"><h2>Applications</h2><span class="small">${apps.length ? apps.length + ' this list' : ''}</span></div>
+    <ul class="rail">${items || '<li class="small">Nothing yet. Apply to a job and it shows here.</li>'}</ul></aside>`;
+}
+
+function todayHtml() {
+  const job = S.today[0];
+  const done = S.apps.filter((a) => a.status !== 'skipped').length, skipped = S.apps.filter((a) => a.status === 'skipped').length;
+  const strip = S.apps.slice().reverse().slice(-12).map((a) => `<span class="${a.status === 'skipped' ? 's' : 'a'}"></span>`).join('') +
+    S.today.slice(0, 8).map((j, i) => `<span class="${i === 0 ? 'cur' : ''}"></span>`).join('');
+  const top = `<div class="top"><div style="font-weight:600">${job ? 'Job ' + (S.total - S.today.length + 1) + ' of ' + S.total : 'All ' + S.total + ' reviewed'}</div>
+    <div class="strip" aria-hidden="true">${strip}</div>
+    <div class="status" role="status">${lastSkip ? `<span>Skipped ${esc(lastSkip.company)}</span><button class="link" id="undo">Undo</button>` : ''}${msg ? `<span class="err">${esc(msg)}</span>` : ''}</div></div>`;
+  if (!job) {
+    const turn = S.apps.find((a) => a.status === 'needs_answers');
+    return top + `<section class="card empty" style="padding:56px 48px"><h1>No jobs left today</h1>
+      <p style="margin:0;font-size:18px;color:#45524D">You applied to ${done} and skipped ${skipped}. New jobs arrive after the 9 am run.</p>
+      ${turn ? `<div style="border-top:1px solid #DCE3E0;padding-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+      <div><div style="font-weight:700">One application is waiting on you</div><div class="small">${esc(turn.company)} asks: ${esc(turn.questions[0]?.q)}</div></div>
+      <button class="rowbtn dark" style="min-height:52px;padding:0 24px" data-go="action" data-focus="${turn.id}">Answer it</button></div>` : ''}</section>`;
+  }
+  return top + jobCard(job);
+}
+
+function jobCard(job, o = {}) {
+  const word = job.score >= 80 ? 'Strong fit' : job.score >= 65 ? 'Fair fit' : job.score >= 50 ? 'Worth a look' : 'Weak fit';
+  const busy = busyIds.has(job.id);
+  const canApply = !(job.source === 'pasted' && !job.apply_ok);
+  const done = o.state ? (STATUS[o.state] || ['wait', o.state]) : null;
+  return `<article class="card" id="card-${job.id}">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:32px">
+      <div style="min-width:0"><div style="font-weight:600;font-size:18px">${esc(job.company)}</div>
+      <p style="margin:2px 0 0;color:#45524D">${job.company_does ? esc(job.company_does) : (mode === 'real' && job.link && job.link.startsWith('http') ? 'Checking what the company does…' : 'What they do: not stated')}</p>
+      <p style="margin:6px 0 0;color:#45524D">Your rules say: <b style="color:#17211E">${esc(job.result)}</b>${job.source === 'pasted' ? ' · Added by you' : ''}</p></div>
+      <div style="flex:none"><div class="score">${job.score}</div><div style="margin-top:8px;font-size:14px;color:#45524D;text-align:right"><span style="font-weight:600;color:#17211E">${word}</span><br>out of 100</div></div>
+    </div>
+    <div><h1 class="role">${esc(job.role)}</h1>
+      <div class="meta">${job.place ? `<span>${esc(job.place)}</span>` : ''}${job.checked ? `<span>Checked ${esc(job.checked)}</span>` : ''}${job.link ? `<a href="${esc(job.link)}" target="_blank" rel="noopener">Open the practice post</a>` : ''}</div>
+      ${job.points ? `<div class="small" style="margin-top:8px">Points: JD match ${job.points.rule1 ?? '–'}/45 · location ${job.points.rule2 ?? '–'}/20 · pay ${job.points.rule3 ?? '–'}/15 · business ${job.points.rule4 ?? '–'}/10 · level ${job.points.rule5 ?? '–'}/10</div>` : ''}</div>
+    ${job.same_job_unsure ? `<p class="err" style="margin:0;font-weight:600">Not sure the company's post is the same job as what you pasted. Check the differences below.</p>` : ''}
+    <div class="two">
+      <section><h2>Why it fits</h2><ul class="list">${(job.fit || []).map((f) => `<li>${icon('M2.5 7.5l3 3 6-6.8')}<span>${esc(f)}</span></li>`).join('') || '<li>Not stated</li>'}</ul></section>
+      <section><h2>Concerns</h2><ul class="list">${(job.concerns || []).map((c) => `<li>${icon('M7 3.5v4M7 10.2v.1')}<span>${esc(c)}</span></li>`).join('') || '<li>None noted</li>'}</ul></section>
+    </div>
+    ${(job.not_stated || []).length || (job.differences || []).length ? `<div class="two">
+      ${(job.not_stated || []).length ? `<section><h2>Not stated</h2><p class="small" style="margin:0">${job.not_stated.map(esc).join(' · ')}</p></section>` : ''}
+      ${(job.differences || []).length ? `<section><h2>Differs from what you pasted</h2><ul class="list">${job.differences.map((d) => `<li><span>${esc(d)}</span></li>`).join('')}</ul></section>` : ''}</div>` : ''}
+    <div>${done ? `<div class="row" style="justify-content:flex-start;gap:12px">${badge(done[0])}<span class="small">${esc(done[1])}</span></div>` : `<div class="btns">
+      ${canApply ? `<button class="primary" data-apply="${job.id}" ${busy ? 'disabled' : ''}>${busy ? 'Starting…' : 'Apply'}</button>` : ''}
+      <button class="secondary" data-skip="${job.id}" data-co="${esc(job.company)}" ${busy ? 'disabled' : ''}>Skip</button></div>
+      <p class="note">${canApply ? 'Apply is your "apply" for this job only. It first rechecks that the post is still live, then fills the form from your approved answers and submits once. If the form asks something new, it stops and shows you the answer first.' : esc(job.no_apply_reason)}</p>`}</div>
+  </article>`;
+}
+
+function addHtml() {
+  const items = (S.added || []).map((r) => {
+    if (r.status === 'checking') return `<section class="card" style="gap:8px"><h2 style="font-size:20px">${icon(LOOK.work.icon, true)} Checking this job</h2><p class="small" style="margin:0">${esc(r.input)}…</p><p style="margin:0;color:#45524D">Looking for duplicates, the company's own post, then scoring it with your rules. This takes a minute or two.</p></section>`;
+    if (r.status === 'duplicate') { const e = r.existing || {}; return `<section class="card" style="gap:8px"><h2 style="font-size:20px">Already in your list</h2><p style="margin:0">${esc(e.company)}, ${esc(e.role)}${e.score ? ' · score ' + esc(e.score) : ''}${e.result ? ' · ' + esc(e.result) : ''}${e.status ? ' · ' + esc(e.status) : ''}${e.where ? ' (' + esc(e.where) + ')' : ''}. Not added again.</p><p class="small" style="margin:0">${esc(r.input)}…</p></section>`; }
+    if (r.status === 'needs_text' || r.status === 'failed') return `<section class="card" style="gap:8px"><h2 style="font-size:20px">${r.status === 'needs_text' ? 'Paste the full description' : 'The check stopped'}</h2><p class="err" style="margin:0">${esc(r.note)}</p><p class="small" style="margin:0">${esc(r.input)}…</p></section>`;
+    if (r.status === 'scored' && r.job) return jobCard(r.job, { state: r.job.state });
+    return '';
+  }).join('');
+  return `<main><div class="col">
+    <section class="card" style="gap:14px"><div><h1 style="margin:0;font-size:28px">Add a job</h1>
+      <p style="margin:6px 0 0;color:#45524D">Paste the job's link, or its full description. For LinkedIn or Naukri, paste the text from the page: I never open those sites.</p></div>
+      <div class="samples"><span class="small">Try a sample:</span><button class="rowbtn" style="margin:0" data-sample="pinecart">Pinecart post</button><button class="rowbtn" style="margin:0" data-sample="orbitly">Orbitly post</button><button class="rowbtn" style="margin:0" data-sample="linkedin">A LinkedIn link only</button><button class="rowbtn" style="margin:0" data-sample="dupe">A job already listed</button></div>
+      <label class="sr" for="addText">Job link or description</label><textarea id="addText" data-addtext="1" rows="8" placeholder="https://… or the full job description">${esc(addText)}</textarea>
+      <div><button class="primary" style="flex:none;padding:0 32px;min-height:52px" data-addjob="1" ${busyIds.has('add') ? 'disabled' : ''}>Check this job</button>
+      <p class="note">It checks your list for duplicates, finds the company's own post, scores it with your rules and shows the card below. Nothing is applied until you click Apply. This demo knows only its sample posts.</p></div>
+      ${msg ? `<p class="err" role="status" style="margin:0">${esc(msg)}</p>` : ''}</section>
+    ${items}</div></main>`;
+}
+
+function actionHtml() {
+  const turn = S.apps.filter((a) => a.status === 'needs_answers');
+  const needYou = S.apps.filter((a) => a.status === 'needs_you');
+  const cards = turn.map((a) => `<section class="card" id="act-${a.id}">
+    <div><h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em">New ${a.questions.length > 1 ? 'questions' : 'question'} on this form</h1>
+    <p style="margin:6px 0 0;color:#45524D">${esc(a.role)} at ${esc(a.company)}. Nothing has been submitted. Everything else is already approved.</p></div>
+    ${a.questions.map((q, i) => { const k = a.id + ':' + i; const v = drafts[k] ?? q.draft ?? ''; return `<div>
+      <label class="q" for="q-${k}">${esc(q.q)}</label>
+      <div class="small" style="margin:2px 0 8px">${esc(q.proof || '')}${!q.draft ? ' I had no fact for this, so please write it.' : ''}</div>
+      <textarea id="q-${k}" rows="3" data-draft="${k}" placeholder="Write your answer">${esc(v)}</textarea></div>`; }).join('')}
+    <div style="border-top:1px solid #DCE3E0;padding-top:20px"><h2 style="margin-bottom:12px">Already filled in</h2>
+      <dl>${S.answers.map((x) => `<div><dt>${esc(x.q)}</dt><dd>${esc(x.a)}</dd></div>`).join('')}</dl></div>
+    <div><div class="btns">
+      <button class="primary" data-approve="${a.id}" ${busyIds.has(a.id) ? 'disabled' : ''}>Approve and apply</button>
+      <button class="secondary" data-skip="${a.id}" data-co="${esc(a.company)}">Skip this job</button></div>
+      <p class="note">Approve saves your answer for future forms and submits this application once. Edit the text above first if you want to change it.</p></div>
+  </section>`).join('');
+  const you = needYou.map((a) => `<section class="card" style="gap:14px" id="act-${a.id}">
+    <div><h1 style="margin:0;font-size:28px;line-height:1.15">${esc(a.company)}: sign in or pass a check</h1>
+    <p style="margin:6px 0 0;color:#45524D">${esc(a.role)}. ${esc(String(a.note || '').replace(/[.\s]+$/, ''))}. Nothing has been submitted.</p></div>
+    <ol style="margin:0;padding-left:22px;line-height:1.7"><li>Open the page and sign in or finish the check there yourself.</li><li>Come back and click "I've done this, continue". It checks the page first, then carries on with this application. Anything new on the form comes back here for your OK.</li></ol>
+    <div class="btns"><a class="secondary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(a.page_url || a.form_url)}" target="jh-${a.id}" rel="noopener">Open the page</a>
+      <button class="primary" data-continue="${a.id}" ${busyIds.has(a.id) ? 'disabled' : ''}>I've done this, continue</button></div>
+    <p class="note">Open the page uses the same tab each time from here, and opens a new one if that tab was closed.</p></section>`).join('');
+  return `<div class="top"><h1 style="margin:0;font-size:28px">Action required</h1><div class="status" role="status">${msg ? `<span class="err">${esc(msg)}</span>` : ''}</div></div>
+    ${you}${cards}${!cards && !you ? `<p class="card" style="font-size:18px;color:#45524D;margin:0">Nothing needs you. Applications go through after your Apply click unless a form asks something new or needs you to sign in.</p>` : ''}`;
+}
+
+function render() {
+  document.getElementById('nav').innerHTML = navHtml();
+  document.getElementById('date').textContent = S ? S.date : '';
+  const app = document.getElementById('app');
+  if (!S) { app.innerHTML = `<main><p class="card err" style="margin:0">${esc(msg || 'Loading…')}</p></main>`; return; }
+  const focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.draft : null;
+  if (screen === 'linkedin') app.innerHTML = linkedinHtml();
+  else if (screen === 'email') app.innerHTML = emailHtml();
+  else if (screen === 'tracker') app.innerHTML = trackerHtml();
+  else if (screen === 'add') app.innerHTML = addHtml();
+  else app.innerHTML = `<main><div class="col">${screen === 'today' ? todayHtml() : actionHtml()}</div>${railHtml()}</main>`;
+  if (focusId) { const el = document.getElementById('act-' + focusId); focusId = null; if (el) { el.scrollIntoView({ block: 'start' }); const f = el.querySelector('textarea, a, button'); if (f) f.focus({ preventScroll: true }); } }
+  if (focus) { const t = document.querySelector(`[data-draft="${focus}"]`); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
+}
+function editing() { const a = document.activeElement; return a && a.dataset && (a.dataset.draft || a.dataset.edit || a.dataset.note || a.dataset.addtext); }
+async function saveNote(kp) {
+  const k = 'n:' + kp; if (edits[k] === undefined) return;
+  const [key, pid] = kp.split(':');
+  try { await api('/api/save_note', { id: key, pid, note: edits[k] }); delete edits[k]; } catch (err) { msg = err.message; render(); }
+}
+async function saveEdit(k) {
+  const e = edits[k]; if (!e) return true;
+  const [key, pid] = k.split(':');
+  try { await api('/api/save_draft', { id: key, pid, subject: e.subject, body: e.body }); delete edits[k]; return true; }
+  catch (err) { msg = err.message; render(); return false; }
+}
+async function simple(path, body, k) {
+  if (k && busyIds.has(k)) return; if (k) busyIds.add(k);
+  try { await api(path, body); msg = ''; } catch (e) { msg = e.message; }
+  if (k) busyIds.delete(k); await load();
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.go) { screen = b.dataset.go; focusId = b.dataset.focus || null; history.replaceState(null, '', '#' + screen); msg = ''; window.scrollTo(0, 0); render(); }
+  else if (b.dataset.continue) simple('/api/continue', { id: b.dataset.continue }, b.dataset.continue);
+  else if (b.dataset.archive || b.dataset.unarchive) {
+    const v = b.dataset.archive || b.dataset.unarchive, [kind, key, pid] = v.split(':');
+    simple('/api/archive', { id: key, pid, kind, on: !!b.dataset.archive }, 'arch:' + v);
+  }
+  else if (b.dataset.sample) {
+    const P = window.DEMO_DATA.posts, k = b.dataset.sample;
+    addText = k === 'linkedin' ? 'https://www.linkedin.com/jobs/view/0000000000' : k === 'dupe' ? 'Tidewell (demo) is hiring a Growth Marketing Manager in Pune, hybrid. You will run lifecycle, referral and paid acquisition, and report to the Head of Growth.' : P.find((p) => p.key === k).text;
+    msg = ''; render();
+  }
+  else if (b.dataset.arch) { archive[b.dataset.arch] = !archive[b.dataset.arch]; render(); }
+  else if (b.dataset.addjob) {
+    const text = document.getElementById('addText').value.trim(); addText = text;
+    if (busyIds.has('add')) return; busyIds.add('add'); msg = ''; render();
+    api('/api/add_job', { text }).then(() => { addText = ''; msg = ''; }, (e) => { msg = e.message; }).finally(() => { busyIds.delete('add'); load(); });
+  }
+  else if (b.dataset.apply) doApply(b.dataset.apply);
+  else if (b.dataset.skip) doSkip(b.dataset.skip, b.dataset.co);
+  else if (b.dataset.retry) doRetry(b.dataset.retry);
+  else if (b.dataset.approve) doApprove(S.apps.find((a) => a.id === b.dataset.approve));
+  else if (b.id === 'undo') doUndo();
+  else if (b.dataset.co) { selCo = b.dataset.co; msg = ''; render(); }
+  else if (b.dataset.lookup) {
+    const c = S.companies.find((x) => x.key === b.dataset.lookup);
+    const sel = c.candidates.filter((x) => picks[c.key + ':' + x.id] ?? x.pick).map((x) => x.id);
+    simple('/api/lookup', { id: c.key, picks: sel }, 'lookup:' + c.key);
+  }
+  else if (b.dataset.findagain) simple('/api/find_again', { id: b.dataset.findagain }, 'find:' + b.dataset.findagain);
+  else if (b.dataset.findpeople) { simple('/api/find_people', { id: b.dataset.findpeople }, 'find:' + b.dataset.findpeople); }
+  else if (b.dataset.copy) {
+    const [key, pid] = b.dataset.copy.split(':');
+    const p = S.companies.find((x) => x.key === key).people.find((x) => x.pid === pid);
+    navigator.clipboard.writeText(edits['n:' + key + ':' + pid] ?? p.note).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy note'; }, 1500); },
+      () => { msg = 'Copy failed: select the note and copy it by hand.'; render(); });
+  }
+  else if (b.dataset.sent || b.dataset.unsent) {
+    const [key, pid] = (b.dataset.sent || b.dataset.unsent).split(':');
+    simple('/api/note_sent', { id: key, pid, sent: !!b.dataset.sent }, 'note:' + key + pid);
+  }
+  else if (b.dataset.send) {
+    const k = b.dataset.send, [key, pid] = k.split(':');
+    if (busyIds.has(k)) return;
+    busyIds.add(k); render();
+    saveEdit(k).then((ok) => { busyIds.delete(k); if (ok) simple('/api/send_email', { id: key, pid }, k); else load(); });
+  }
+  else if (b.dataset.allow) simple('/api/allow_after_bounce', { id: b.dataset.allow }, 'allow:' + b.dataset.allow);
+  else if (b.dataset.fdone) simple('/api/followup_done', { id: b.dataset.fdone }, 'fdone:' + b.dataset.fdone);
+});
+document.addEventListener('change', (e) => { if (e.target.dataset.pick) { picks[e.target.dataset.pick] = e.target.checked; render(); } });
+document.addEventListener('input', (e) => {
+  if (e.target.dataset.draft) drafts[e.target.dataset.draft] = e.target.value;
+  if (e.target.dataset.addtext) addText = e.target.value;
+  if (e.target.dataset.note) {
+    const k = 'n:' + e.target.dataset.note, v = e.target.value; edits[k] = v;
+    const el = document.querySelector(`[data-count="${k}"]`), over = v.length > 200, noLink = !v.includes(S.portfolio.replace(/\/$/, ''));
+    if (el) { el.textContent = `${v.length} of 200 characters${over ? ': too long for LinkedIn, shorten it' : ''}${noLink ? ' · Portfolio link missing' : ''}`; el.style.color = over || noLink ? '#9B2318' : ''; el.style.fontWeight = over || noLink ? '600' : ''; }
+  }
+  if (e.target.dataset.edit) {
+    const k = e.target.dataset.edit, [key, pid] = k.split(':');
+    const p = S.companies.find((x) => x.key === key).people.find((x) => x.pid === pid);
+    edits[k] = edits[k] || { ...p.draft };
+    edits[k][e.target.dataset.f] = e.target.value;
+  }
+});
+document.addEventListener('focusout', (e) => { if (e.target.dataset && e.target.dataset.edit) saveEdit(e.target.dataset.edit); if (e.target.dataset && e.target.dataset.note) saveNote(e.target.dataset.note); });
+document.getElementById('reset').onclick = () => { DemoEngine.reset(); lastSkip = null; msg = ''; drafts = {}; edits = {}; picks = {}; addText = ''; selCo = null; load(); };
+load();
+setInterval(() => { if (!editing()) load(false); }, 1000);
+</script>
+</body>
+</html>

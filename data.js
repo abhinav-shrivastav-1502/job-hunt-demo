@@ -1,0 +1,105 @@
+// Sample data for the public demo. Every company, job and person here is made up.
+window.DEMO_DATA = {
+  applicant: {
+    name: 'Rohan Sethi',
+    note: 'Made-up demo applicant. Not a real person.',
+    portfolio: 'https://rohansethi.example/',
+    answers: [
+      { q: 'Name', a: 'Rohan Sethi', from: 'demo profile' },
+      { q: 'Email', a: 'rohan@sethi.example', from: 'demo profile' },
+      { q: 'Current location', a: 'Pune', from: 'demo profile' },
+      { q: 'Years of experience', a: '9', from: 'demo profile' },
+      { q: 'Resume / CV', a: 'rohan_sethi_cv.pdf', from: 'demo profile' }
+    ]
+  },
+
+  jobs: [
+    { id: 'demo-tide', company: 'Tidewell (demo)', role: 'Growth Marketing Manager', place: 'Pune, hybrid', score: 84, result: 'Apply',
+      company_does: 'Made-up personal finance app that helps young earners save and invest small amounts.',
+      fit: ['Lifecycle and referral work match your experience', 'Pune, hybrid'], concerns: ['Pay not stated'], practice: {} },
+    { id: 'demo-pocket', company: 'Pocketfern (demo)', role: 'Senior Lifecycle Marketer', place: 'Remote, India', score: 78, result: 'Apply',
+      company_does: 'Made-up budgeting app for families, sold as a monthly subscription.',
+      fit: ['Retention and CRM focus', 'Remote'], concerns: ['Form asks something new'], practice: { questions: ['What is your notice period?'] } },
+    { id: 'demo-lark', company: 'Larkspur (demo)', role: 'Growth Marketing Manager', place: 'Pune, hybrid', score: 74, result: 'Apply',
+      company_does: 'Made-up travel booking app for weekend trips.',
+      fit: ['Referral and paid acquisition'], concerns: ['The practice form asks you to sign in first, to test Action required'], practice: { login: true } },
+    { id: 'demo-halvora', company: 'Halvora (demo)', role: 'Marketing Lead', place: 'Bengaluru, office', score: 71, result: 'Check with me',
+      company_does: 'Made-up online store for home and kitchen goods.',
+      fit: ['Full-funnel growth'], concerns: ["Location: Bengaluru office, outside Pune, Rohan's city (practice example)", 'This practice form always fails, to test failures'], practice: { fail: true } },
+    { id: 'demo-bright', company: 'Brightloom (demo)', role: 'Head of Growth', place: 'Remote, India', score: 69, result: 'Check with me',
+      company_does: 'Made-up online course marketplace for crafts.',
+      fit: ['Head of Growth scope'], concerns: ['This practice post has closed, to test the live check before applying'], practice: { closed: true } },
+    { id: 'demo-quill', company: 'Quillmark (demo)', role: 'Growth Lead', place: 'Hyderabad, hybrid', score: 66, result: 'Apply',
+      company_does: 'Made-up note-taking app for students and small teams, free with a paid plan.',
+      fit: ['Experimentation and activation'], concerns: ["Must-have: 'B2B SaaS experience required'; Rohan's CV shows B2C only (practice example)", 'Smaller team'], practice: {} },
+    // Already applied when a visitor arrives, so LinkedIn, Email and Tracker have something to show.
+    { id: 'demo-juniper', company: 'Juniper Bay (demo)', role: 'Growth Marketing Manager', place: 'Pune, hybrid', score: 81, result: 'Apply',
+      company_does: 'Made-up meal-kit subscription service.',
+      fit: ['Referral and lifecycle work match'], concerns: ['Pay not stated'], practice: {}, seed_applied_days_ago: 8 }
+  ],
+
+  // Made-up company career pages that "Add a job" can find.
+  posts: [
+    { id: 'demo-post-pinecart', key: 'pinecart', company: 'Pinecart (demo)', role: 'Senior Growth Manager', place: 'Bengaluru, in office 5 days a week',
+      company_does: 'Made-up grocery delivery app in Bengaluru, Pune and Mumbai.',
+      text: 'Pinecart (demo) is a grocery delivery app in Bengaluru, Pune and Mumbai.\nRole: Senior Growth Manager. Location: Bengaluru, in office 5 days a week.\nYou will own acquisition (referral, paid Google/Meta, partnerships), activation of new users, and retention journeys (push, email). You will run experiments and track funnels.\nMust have: 6+ years in B2C growth marketing. Must have: experience in quick commerce or grocery delivery.\nNice to have: SQL.\nPay: not listed.',
+      score: 78, points: { rule1: 32, rule2: 16, rule3: 10, rule4: 10, rule5: 10 }, result: 'Check with me',
+      reason: 'Scores 78, but the post requires quick commerce or grocery delivery experience and the sample applicant\'s facts neither show it nor rule it out.',
+      fit: ['6+ years B2C growth required; the applicant has 9 years', 'Referral acquisition (CV: Scaled a referral programme to 30% of new sign-ups)',
+        'Paid acquisition and experiments (CV: Cut paid acquisition cost 18% with landing-page tests)', 'Retention journeys over push and email (CV: Grew monthly active users 24% in a year with email and push journeys)',
+        'Senior scope (CV: Led a team of 4 marketers)'],
+      concerns: ["Unclear must-have: 'experience in quick commerce or grocery delivery'. The applicant's facts name no industry.",
+        'Work mode: in office 5 days a week, not remote or hybrid.', 'Location: Bengaluru, but the applicant lives in Pune, so they would have to move.',
+        'Nice to have: SQL is not shown in the applicant\'s facts.'],
+      not_stated: ['Pay', 'Team size', 'Who the role reports to'] },
+    { id: 'demo-post-orbit', key: 'orbitly', company: 'Orbitly (demo)', role: 'Lifecycle Marketing Lead', place: 'Remote, India',
+      company_does: 'Made-up habit-tracking app with a paid plan.',
+      text: 'Orbitly (demo) builds a habit-tracking app with a paid plan.\nRole: Lifecycle Marketing Lead, remote in India.\nOwn onboarding, retention and upgrade journeys across email, push and in-app; run A/B tests; grow paid conversions.\nRequirements: 5+ years in lifecycle or CRM marketing at a consumer app.\nPay: 35-40 LPA fixed.',
+      score: 88, points: { rule1: 38, rule2: 20, rule3: 12, rule4: 9, rule5: 9 }, result: 'Apply',
+      reason: 'Lifecycle-heavy role at a consumer app, remote, with pay stated.',
+      fit: ['Lifecycle journeys across email and push (CV: Grew monthly active users 24% in a year with email and push journeys)',
+        '5+ years required; the applicant has 9 years', 'A/B testing (CV: Cut paid acquisition cost 18% with landing-page tests)', 'Remote in India'],
+      concerns: ['In-app messaging is not shown in the applicant\'s facts (flag only).'],
+      not_stated: ['Team size', 'Who the role reports to'] }
+  ],
+
+  // Made-up people. {CO}, {ROLE} and {DOM} are filled in per company.
+  people: [
+    { id: 'dp1', first: 'Meera', last: 'Kapoor', title: 'Head of Growth', cand_why: 'Likely hiring manager', why: 'Likely hiring manager for a {ROLE} role', email_user: 'meera.kapoor', flag: 'verified',
+      note: "Hi Meera, I've applied for {ROLE} at {CO}. I grew monthly active users 24% in a year with email and push journeys. Would love to connect! Portfolio: https://rohansethi.example",
+      note_proof: 'Grew monthly active users 24% in a year with email and push journeys',
+      subject: '{ROLE} application',
+      body: "Hi Meera,\n\nI've applied for the {ROLE} role at {CO} and wanted to reach out to you directly as Head of Growth. One result I'm proud of is cutting paid acquisition cost 18% with landing-page tests, and I'd love to bring that testing habit to {CO}. If you have a few minutes, I'd value a short chat about where the growth team is focusing over the coming year. I've attached my CV.\n\nThanks,",
+      email_proof: 'Cut paid acquisition cost 18% with landing-page tests' },
+    { id: 'dp2', first: 'Arjun', last: 'Bose', title: 'Talent Acquisition Lead', cand_why: 'Runs hiring', why: 'Leads hiring at {CO} and can route the application', email_user: 'arjun.bose', flag: 'unverified',
+      reason: "Marked verified, but the {DOM} mail server accepts every address (catch-all), so delivery to this exact inbox can't be fully confirmed.",
+      note: "Hi Arjun, I just applied for the {ROLE} role at {CO}. I bring 9 years of experience. Glad to share anything you need! Portfolio: https://rohansethi.example",
+      note_proof: 'Experience: 9 years',
+      subject: 'Applied: {ROLE}',
+      body: "Hi Arjun,\n\nI wanted to let you know that I've applied for the {ROLE} role at {CO}. As you lead talent acquisition, I hoped you could point me toward the right next step or tell me how the process usually runs. I've led a team of 4 marketers, and I'm keen to bring that leadership to {CO}'s growth team. I've attached my CV. Happy to share anything else that would help.\n\nRegards,",
+      email_proof: 'Led a team of 4 marketers' },
+    { id: 'dp3', first: 'Kabir', last: 'Anand', title: 'Senior Growth Manager', cand_why: 'Growth team, possible referrer', why: 'Senior peer on the growth team who can share how the team works', email_user: 'kabir.anand', email_domain: 'bounce.example', flag: 'verified',
+      reason: "Marked verified, but the address is on bounce.example, not {CO}'s {DOM} domain. Check it before sending. (In this demo, it bounces on purpose.)",
+      note: "Hi Kabir, I've applied for {ROLE} at {CO}. I cut paid acquisition cost 18% with landing-page tests. Hope we can chat growth! Portfolio: https://rohansethi.example",
+      note_proof: 'Cut paid acquisition cost 18% with landing-page tests',
+      subject: 'Hello from a {ROLE} applicant',
+      body: "Hi Kabir,\n\nI recently applied for the {ROLE} position at {CO}, and as you're a Senior Growth Manager there, I wanted to say a quick hello. One piece of work I'm especially proud of: I scaled a referral programme to 30% of new sign-ups. I'd be glad to hear what's working for your team right now. I've attached my CV.\n\nBest,",
+      email_proof: 'Scaled a referral programme to 30% of new sign-ups' },
+    { id: 'dp4', first: 'Nisha', last: 'Varghese', title: 'Lifecycle Marketing Manager', cand_why: 'Lifecycle team, possible referrer', why: "Lifecycle lead; the role's email and push work overlaps hers", email_user: 'nisha.v', flag: 'verified',
+      note: "Hi Nisha, I've applied for {ROLE} at {CO}. I scaled a referral programme to 30% of new sign-ups. Keen to swap lifecycle notes! Portfolio: https://rohansethi.example",
+      note_proof: 'Scaled a referral programme to 30% of new sign-ups',
+      subject: '{ROLE} applicant saying hello',
+      body: "Hi Nisha,\n\nI've applied for the {ROLE} role at {CO}. As a lifecycle marketer yourself, you might like this: I grew monthly active users 24% in a year with email and push journeys. I'd love to learn how you think about onboarding and retention at {CO}. If you're open to it, a quick 15-minute call would mean a lot. I've attached my CV.\n\nCheers,",
+      email_proof: 'Grew monthly active users 24% in a year with email and push journeys' },
+    { id: 'dp5', first: 'Dev', last: 'Malhotra', title: 'Co-founder and CEO', cand_why: 'Founder at a small company', why: 'Founder; growth hires likely matter to him directly', flag: 'none',
+      reason: 'No email address was found, so there is no email draft.',
+      note: "Hi Dev, I've applied for {ROLE} at {CO}. I led a team of 4 marketers. Big fan of what {CO} is building! Portfolio: https://rohansethi.example",
+      note_proof: 'Led a team of 4 marketers' },
+    { id: 'dp6', first: 'Ira', last: 'Sen', title: 'Recruiter', cand_why: 'Recruiter for marketing roles', why: 'Recruiter at {CO} who may screen this role', email_user: 'ira.sen', flag: 'verified',
+      note: "Hi Ira, my application for {ROLE} at {CO} is in. I've led a team of 4 marketers. Thanks for reading, hope to connect. Portfolio: https://rohansethi.example",
+      note_proof: 'Led a team of 4 marketers',
+      subject: 'Application for {ROLE}',
+      body: "Hi Ira,\n\nI've applied for the {ROLE} role at {CO} and thought it might help to introduce myself. One result you may find relevant: I cut paid acquisition cost 18% with landing-page tests. If there's a screening step or anything you need from me, just let me know. I've attached my CV.\n\nSincerely,",
+      email_proof: 'Cut paid acquisition cost 18% with landing-page tests' }
+  ]
+};
