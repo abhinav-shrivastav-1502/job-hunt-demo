@@ -75,7 +75,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0}
 .t td{padding:14px 16px;border-bottom:1px solid #DCE3E0;vertical-align:top}
 .t tbody tr:last-child > *{border-bottom:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (max-width:640px){.bar,main{padding-left:16px;padding-right:16px}.card{padding:22px 18px}h1.role{font-size:26px}.score{font-size:44px}.tab{min-height:48px;padding:0 10px}nav{flex-basis:100%}.primary,.secondary{font-size:17px}}
+@media (max-width:640px){.bar,main{padding-left:16px;padding-right:16px}.card{padding:22px 18px}h1.role{font-size:26px}.score{font-size:44px}.tab{min-height:48px;padding:0 10px}nav{flex-basis:100%}.t thead{display:none}.t tr{display:block;border-bottom:1px solid #DCE3E0}.t td{display:block;border:0;padding:6px 16px}.t td:first-child{padding-top:14px}.t td:last-child{padding-bottom:14px}.t td[data-l]::before{content:attr(data-l) ': ';color:#5B6964;font-size:14px}.primary,.secondary{font-size:17px}}
 </style>
 </head>
 <body>
@@ -300,8 +300,8 @@ function trackerHtml() {
     <div class="top"><h1 style="margin:0;font-size:28px">Every job</h1><div class="status" role="status">${msg ? `<span class="err">${esc(msg)}</span>` : ''}</div></div>
     <div class="card" style="padding:0;overflow-x:auto"><table class="t"><thead><tr><th>Job</th><th>Application</th><th>LinkedIn</th><th>Email</th><th>Next follow-up</th><th><span class="sr">Actions</span></th></tr></thead><tbody>
     ${rows.map((r) => `<tr><td><div style="font-weight:600">${esc(r.company)}</div><div class="small">${esc(r.role)}</div></td>
-      <td>${esc(r.application)}</td><td>${esc(r.linkedin)}</td><td>${esc(r.email)}</td>
-      <td>${r.followup_due ? `<span style="${r.followup_due <= t ? 'color:#9B2318;font-weight:700' : ''}">${nice(r.followup_due)}${r.followup_due <= t ? ' (due)' : ''}</span>` : (r.followup_done_on ? 'Done ' + nice(r.followup_done_on) : '–')}</td>
+      <td data-l="Application">${esc(r.application)}</td><td data-l="LinkedIn">${esc(r.linkedin)}</td><td data-l="Email">${esc(r.email)}</td>
+      <td data-l="Next follow-up">${r.followup_due ? `<span style="${r.followup_due <= t ? 'color:#9B2318;font-weight:700' : ''}">${nice(r.followup_due)}${r.followup_due <= t ? ' (due)' : ''}</span>` : (r.followup_done_on ? 'Done ' + nice(r.followup_done_on) : '–')}</td>
       <td style="white-space:nowrap">${r.followup_due ? `<button class="rowbtn" style="margin:0" data-fdone="${r.key}">Mark done</button>` : ''}${r.can_find ? `<button class="rowbtn" style="margin:0" data-findpeople="${r.key}">Find people (free)</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="small">No applications yet.</td></tr>'}
     </tbody></table></div>
     <p class="small" style="margin:0">Follow-up is 7 days after you applied or after the last email you sent. Mark done once you've followed up.</p></div></main>`;
